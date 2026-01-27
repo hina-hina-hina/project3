@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>返却期限超過のお知らせ</h1>
+    {{customer.name}}様<br><br>
+    下記の貸し出し品につきまして、返却期限を過ぎていることを確認いたしました。<br><br>
+    <b>サービス種別：{{customer.service}}</b><br>
+    <b>貸し出し内容：{{customer.product}}</b><br>
+    <b>貸し出し店舗：{{customer.store}}</b><br>
+    <b>返却予定日：{{customer.deadline}}</b><br><br>
+    お手数ですが、できるだけ早く{{customer.store}}店までご返却ください。<br>
+    なお、延滞期間が長期に及ぶ場合、今後のご利用に制限がかかる可能性がございますので、あらかじめご了承ください。<br><br>
+    
+    <a href="{% 'blog:complete' %}">このメールを送信する</a><br><br>
+    <a href="{% 'blog:mail_select' %}">メール選択へ戻る</a><br>
+{% endblock %}

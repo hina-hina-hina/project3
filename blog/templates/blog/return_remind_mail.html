@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>返却期限3日前のお知らせ</h1>
+    {{customer.name}}様<br><br>
+    下記の貸し出し品につきまして、返却期限日まで残り3日です。<br><br>
+    <b>サービス種別：{{customer.service}}</b><br>
+    <b>貸し出し内容：{{customer.product}}</b><br>
+    <b>貸し出し店舗：{{customer.store}}</b><br>
+    <b>返却予定日：{{customer.deadline}}</b><br><br>
+    返却期限まで残り3日となりました。<br>
+    ご注文された商品を{{customer.store}}店にて{{customer.deadline}}までにご返却をお願いいたします。<br><br>
+    期限内であれば、延長が可能ですので、ご希望の際は各店舗までお問い合わせください。<br><br><br>
+
+    <a href="{% 'blog:complete' %}">このメールを送信する</a><br><br>
+    <a href="{% 'blog:mail_select' %}">メール選択へ戻る</a><br>
+{% endblock %}

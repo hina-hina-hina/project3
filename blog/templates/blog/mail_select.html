@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>メール選択</h1>
+    
+    <b>送信するメールを選択してください<br><br><br>
+
+    <b>取り置き業務<br>
+    <a href="{% url 'blog:remind_mail' %}">取り置き期限リマインドメール</a><br>
+    <a href="{% url 'blog:excess_mail' %}">期限超過メール</a><br><br>
+    <b>貸し出し業務<br>
+    <a href="{% url 'blog:return_remind_mail' %}">返却期限リマインドメール</a><br>
+    <a href="{% url 'blog:return_excess_mail' %}">延滞メール</a><br>
+{% endblock %}

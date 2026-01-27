@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>送信完了</h1>
+    メールを送信しました<br><br>
+    <a href="{% url 'blog:customer_list' %}">顧客一覧へ戻る</a><br>
+    <a href="{% url 'blog:mail_log' %}">送信履歴一覧を見る</a><br>
+    <a href="{% url 'accounts:login' %}">ログアウトする</a>
+{% endblock %}

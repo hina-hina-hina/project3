@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <h1>管理者が追加されました</h1>
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary">ログイン画面へ</a><br><br><br>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-primary">さらに管理者の追加をする</a>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>顧客一覧</h2>
+    <form method="GET">
+        {{ Customer_filter.form.as_p }}
+        <button type="submit">検索</button>
+    </form>
+
+    <button><a href="{% url 'blog:mail_select' %}">選択</a></button>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="checkAll"></th>
+                <th>ID</th>
+                <th>氏名</th>
+                <th>メールアドレス</th>
+                <th>サービス種別</th>
+                <th>業務内容</th>
+                <th>受け取り店舗</th>
+                <th>取引日</th>
+                <th>期限日</th>
+                <th>ステータス</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for c in Customers %}
+                <tr>
+                    <td>
+                        <input type="checkbox"
+                               name="customer_ids"
+                               value="{{ c.id }}"
+                               class="customerCheck">
+                    </td>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.email }}</td>
+                    <td>{{ c.service }}</td>
+                    <td>{{ c.business }}</td>
+                    <td>{{ c.store }}</td>
+                    <td>{{ c.trade_date }}</td>
+                    <td>{{ c.deadline }}</td>
+                    <td>{{ c.status }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+
+
+    {% if Customers.has_other_pages %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if Customers.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ Customers.previous_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">前へ</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">前へ</span>
+                </li>
+            {% endif %}
+
+            {% for i in Customers.paginator.page_range %}
+                {% if Customers.number == i %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ i }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ i }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">{{ i }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if Customers.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ Customer.next_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">次へ</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">次へ</span>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+
+{% endblock %}

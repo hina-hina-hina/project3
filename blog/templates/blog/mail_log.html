@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>送信履歴一覧</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>送信日時</th>
+                <th>顧客名</th>
+                <th>メールアドレス</th>
+                <th>テンプレート名</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for mailLog in mailLogs %}
+        <tr>
+            <td>{{mailLog.sent_date}}</td>
+            <td>{{mailLog.customer}}</td>
+            <td>{{mailLog.email}}</td>
+            <td>{{mailLog.mail_type}}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        {% else %}
+    <p>現在、メールは送信されていません。</p>
+    {% endif %}
+    </table><br><br>
+    <a href="{% url 'blog:customer_list' %}">顧客一覧に戻る</a>
+{% endblock %}

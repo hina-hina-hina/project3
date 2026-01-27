@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>受け取り期限超過のお知らせ</h1>
+    {{customer.name}}様<br><br>
+    下記の取り置き品につきまして、取り置き期限を過ぎていることを確認いたしました。<br>
+    <b>取り置き期限：{{customer.deadline}}</b><br>
+    <b>取り置き店舗：{{customer.store}}</b><br><br>
+    この取り置きはキャンセル扱いとさせていただきます。<br><br><br>
+    
+    <a href="{% url 'blog:complete' %}">このメールを送信する</a><br>
+    <a href="{% url 'blog:mail_select' %}">戻る</a><br>
+
+{% endblock %}
